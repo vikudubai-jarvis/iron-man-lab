@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hero Trivia Quest</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- START SCREEN -->
+  <section id="screen-start" class="screen active">
+    <div class="panel">
+      <div class="title-hero">Hero Trivia Quest</div>
+      <div class="subtitle">Pick a hero, answer questions, collect badges!</div>
+      <label for="player-name">What's your name?</label>
+      <input type="text" id="player-name" placeholder="Type your name" maxlength="16">
+      <button class="big" id="btn-start">Let's go!</button>
+      <div class="nav-row">
+        <button class="secondary" id="btn-view-profile-start">My profile</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHARACTER SELECT SCREEN -->
+  <section id="screen-character" class="screen">
+    <div class="panel">
+      <h2 class="center-text">Choose your hero</h2>
+      <p class="subtitle">Each hero has their own course of questions</p>
+      <div class="char-grid" id="char-grid"></div>
+      <button class="big" id="btn-confirm-character">Start course</button>
+    </div>
+  </section>
+
+  <!-- GAME SCREEN -->
+  <section id="screen-game" class="screen">
+    <div class="panel">
+      <div class="hud">
+        <div class="hearts" id="hud-hearts"></div>
+        <div class="score-badge" id="hud-score">0 pts</div>
+      </div>
+      <div class="difficulty-bar" id="difficulty-bar"></div>
+      <span class="tag" id="question-tag">Easy</span>
+      <div class="question-text" id="question-text"></div>
+      <div class="options" id="options-list"></div>
+      <div class="feedback" id="feedback" style="display:none;"></div>
+    </div>
+  </section>
+
+  <!-- WIN SCREEN -->
+  <section id="screen-win" class="screen">
+    <div class="panel center-text">
+      <h2>You did it!</h2>
+      <p class="subtitle" id="win-subtitle"></p>
+      <div class="stat-row">
+        <div class="stat"><div class="num" id="win-score">0</div><div class="lbl">Points</div></div>
+      </div>
+      <h3>Badges earned this run</h3>
+      <div class="badge-row" id="win-badges"></div>
+      <div class="nav-row">
+        <button class="secondary" id="btn-win-profile">My profile</button>
+        <button id="btn-win-again">Play again</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAME OVER SCREEN -->
+  <section id="screen-gameover" class="screen">
+    <div class="panel center-text">
+      <h2>Game over!</h2>
+      <p class="subtitle" id="gameover-subtitle"></p>
+      <div class="stat-row">
+        <div class="stat"><div class="num" id="gameover-score">0</div><div class="lbl">Points</div></div>
+      </div>
+      <h3>Badges earned this run</h3>
+      <div class="badge-row" id="gameover-badges"></div>
+      <div class="nav-row">
+        <button class="secondary" id="btn-gameover-profile">My profile</button>
+        <button id="btn-gameover-again">Try again</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFILE SCREEN -->
+  <section id="screen-profile" class="screen">
+    <div class="panel">
+      <h2 class="center-text" id="profile-name">Your profile</h2>
+      <div class="stat-row">
+        <div class="stat"><div class="num" id="profile-best">0</div><div class="lbl">Best score</div></div>
+        <div class="stat"><div class="num" id="profile-games">0</div><div class="lbl">Games played</div></div>
+        <div class="stat"><div class="num" id="profile-stickers-count">0/12</div><div class="lbl">Heroes won</div></div>
+      </div>
+      <h3>Badge collection</h3>
+      <div class="badge-row" id="profile-badges"></div>
+      <h3>Hero stickers</h3>
+      <div class="sticker-grid" id="profile-stickers"></div>
+      <div class="nav-row">
+        <button class="secondary" id="btn-reset-profile">Reset profile</button>
+        <button id="btn-profile-play">Play a new game</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="data.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

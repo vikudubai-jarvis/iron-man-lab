@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Which Iron Man armor are you?</title>
+<style>
+  :root{
+    --bg: #f4f1ea;
+    --card: #ffffff;
+    --border: #e2ddd0;
+    --text: #1c1b19;
+    --text-secondary: #6b6558;
+    --accent: #b8232b;
+    --accent-dark: #7a1218;
+    --gold: #c9962c;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display:flex;
+    justify-content:center;
+    padding: 40px 16px;
+  }
+  .wrap{ width:100%; max-width:520px; }
+  h1{
+    font-size: 22px;
+    font-weight: 600;
+    text-align:center;
+    margin: 0 0 8px;
+  }
+  .subtitle{
+    text-align:center;
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin: 0 0 28px;
+  }
+  .card{
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  }
+  .progress-label{
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+  .progress-track{
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .progress-fill{
+    height: 100%;
+    background: var(--accent);
+    border-radius: 3px;
+    transition: width 0.3s ease;
+  }
+  .question-text{
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0 0 16px;
+  }
+  .opt-btn{
+    display:block;
+    width:100%;
+    text-align:left;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fafaf8;
+    color: var(--text);
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .opt-btn:hover{
+    background: #f1ede3;
+    border-color: var(--gold);
+  }
+  .result-icon{
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin: 0 auto 16px;
+    font-size: 28px;
+    color:#fff;
+  }
+  .result-tagline{
+    text-align:center;
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+  }
+  .result-name{
+    text-align:center;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: var(--accent-dark);
+  }
+  .result-desc{
+    text-align:center;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    margin: 0 0 22px;
+  }
+  .btn-row{
+    display:flex;
+    gap: 10px;
+    justify-content:center;
+    flex-wrap: wrap;
+  }
+  .btn{
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: #fff;
+  }
+  .btn.primary{
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .btn:hover{ opacity: 0.9; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Which MCU Iron Man armor are you?</h1>
+  <p class="subtitle">Answer six questions to find your match</p>
+  <div class="card" id="quiz-root"></div>
+</div>
+
+<script>
+(function(){
+  const questions = [
+    {text:"When a crisis hits, your first move is:", opts:[
+      {t:"Suit up and fly straight at it", k:"A"},
+      {t:"Call the team, coordinate a plan", k:"B"},
+      {t:"Retreat to the workshop, build something better", k:"C"},
+      {t:"Bring out the biggest weapon available", k:"D"},
+      {t:"Improvise with whatever's on hand", k:"E"}
+    ]},
+    {text:"Your friends would describe you as:", opts:[
+      {t:"Confident, a little reckless", k:"A"},
+      {t:"Dependable, a natural leader", k:"B"},
+      {t:"Detail-oriented, sometimes anxious", k:"C"},
+      {t:"Intense, all-or-nothing", k:"D"},
+      {t:"Quick on your feet, adaptable", k:"E"}
+    ]},
+    {text:"Pick a work style:", opts:[
+      {t:"Learn by doing, fix mistakes as you go", k:"A"},
+      {t:"Delegate and coordinate with others", k:"B"},
+      {t:"Plan obsessively before starting", k:"C"},
+      {t:"Go big, worry about subtlety later", k:"D"},
+      {t:"Stay flexible, change plans mid-project", k:"E"}
+    ]},
+    {text:"Your idea of a perfect night:", opts:[
+      {t:"Test-driving something new and a little dangerous", k:"A"},
+      {t:"Hosting friends, catching up", k:"B"},
+      {t:"Alone in the workshop, tinkering", k:"C"},
+      {t:"A big, loud blockbuster night", k:"D"},
+      {t:"A spontaneous outing, wherever it leads", k:"E"}
+    ]},
+    {text:"When things go wrong, you:", opts:[
+      {t:"Push through on sheer willpower", k:"A"},
+      {t:"Rally the group and regroup", k:"B"},
+      {t:"Overthink it until you find the flaw", k:"C"},
+      {t:"Throw everything you have at it", k:"D"},
+      {t:"Adapt on the fly, pivot fast", k:"E"}
+    ]},
+    {text:"Choose a motto:", opts:[
+      {t:"Go big or go home", k:"A"},
+      {t:"Better together", k:"B"},
+      {t:"Precision over power", k:"C"},
+      {t:"More power, fewer problems", k:"D"},
+      {t:"Always be ready to improvise", k:"E"}
+    ]}
+  ];
+
+  const results = {
+    A:{name:"Mark III", tagline:"The classic", color:"#b8232b", emoji:"\uD83D\uDD25",
+       desc:"Bold and direct. You'd rather fly straight at a problem than overthink it \u2014 instinct over hesitation, every time."},
+    B:{name:"Mark VII", tagline:"The team player", color:"#2f6fb8", emoji:"\uD83D\uDC65",
+       desc:"You're the one who pulls a group together. Coordinated, dependable, happiest when everyone's moving as one."},
+    C:{name:"Mark XLII", tagline:"The tinkerer", color:"#6b4fa0", emoji:"\uD83D\uDD27",
+       desc:"Detail-obsessed and endlessly refining. You solve problems by disappearing into the work until it's exactly right."},
+    D:{name:"Hulkbuster", tagline:"The powerhouse", color:"#c9962c", emoji:"\u26A1",
+       desc:"When in doubt, go bigger. You meet overwhelming problems with overwhelming force and figure out subtlety later."},
+    E:{name:"Mark L", tagline:"The improviser", color:"#3a9179", emoji:"\uD83D\uDCA8",
+       desc:"Adaptable and quick on your feet. Plans are just a starting point \u2014 you're built to pivot mid-fight."}
+  };
+
+  let current = 0;
+  const scores = {A:0,B:0,C:0,D:0,E:0};
+  const root = document.getElementById('quiz-root');
+
+  function renderQuestion(){
+    const q = questions[current];
+    const pct = Math.round((current/questions.length)*100);
+    root.innerHTML =
+      '<div class="progress-label">Question ' + (current+1) + ' of ' + questions.length + '</div>' +
+      '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%;"></div></div>' +
+      '<p class="question-text">' + q.text + '</p>' +
+      '<div id="opts"></div>';
+    const optsDiv = root.querySelector('#opts');
+    q.opts.forEach(o=>{
+      const btn = document.createElement('button');
+      btn.className = 'opt-btn';
+      btn.textContent = o.t;
+      btn.onclick = ()=>{
+        scores[o.k]++;
+        current++;
+        if(current < questions.length){ renderQuestion(); } else { renderResult(); }
+      };
+      optsDiv.appendChild(btn);
+    });
+  }
+
+  function renderResult(){
+    let topKey = 'A';
+    Object.keys(scores).forEach(k=>{ if(scores[k] > scores[topKey]) topKey = k; });
+    const r = results[topKey];
+    root.innerHTML =
+      '<div class="result-icon" style="background:' + r.color + ';">' + r.emoji + '</div>' +
+      '<div class="result-tagline">' + r.tagline + '</div>' +
+      '<div class="result-name">' + r.name + '</div>' +
+      '<p class="result-desc">' + r.desc + '</p>' +
+      '<div class="btn-row"><button class="btn primary" id="retake-btn">Retake quiz</button></div>';
+    root.querySelector('#retake-btn').onclick = ()=>{
+      current = 0;
+      Object.keys(scores).forEach(k=> scores[k]=0);
+      renderQuestion();
+    };
+  }
+
+  renderQuestion();
+})();
+</script>
+</body>
+</html>
